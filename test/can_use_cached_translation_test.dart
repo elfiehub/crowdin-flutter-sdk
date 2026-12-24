@@ -18,16 +18,41 @@ void main() {
       expect(result, isTrue);
     });
 
-    test(
-        'returns false when distributionTimeToUpdate is null and translationTimestamp and cachedTranslationTimestamp do not match',
-        () {
-      const translationTimestamp = 123;
-      const cachedTranslationTimestamp = 456;
-
+    test('returns false when the manifest is newer than the cached translation', () {
       final result = canUseCachedTranslation(
         distributionTimeToUpdate: null,
-        translationTimestamp: translationTimestamp,
-        cachedTranslationTimestamp: cachedTranslationTimestamp,
+        translationTimestamp: 456,
+        cachedTranslationTimestamp: 123,
+      );
+
+      expect(result, isFalse);
+    });
+
+    test('returns true when the manifest is older than the cached translation', () {
+      final result = canUseCachedTranslation(
+        distributionTimeToUpdate: null,
+        translationTimestamp: 123,
+        cachedTranslationTimestamp: 456,
+      );
+
+      expect(result, isTrue);
+    });
+
+    test('returns true when there is no manifest but a cached translation', () {
+      final result = canUseCachedTranslation(
+        distributionTimeToUpdate: null,
+        translationTimestamp: null,
+        cachedTranslationTimestamp: 123,
+      );
+
+      expect(result, isTrue);
+    });
+
+    test('returns false when nothing is cached', () {
+      final result = canUseCachedTranslation(
+        distributionTimeToUpdate: null,
+        translationTimestamp: 123,
+        cachedTranslationTimestamp: null,
       );
 
       expect(result, isFalse);

@@ -7,6 +7,7 @@ import 'package:crowdin_sdk/src/crowdin_api.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'crowdin_request_limiter_test.dart';
 
@@ -40,6 +41,7 @@ void main() {
     crowdinApi = CrowdinApi();
     requestLimiter = CrowdinRequestLimiter();
     
+    SharedPreferences.setMockInitialValues({});
     // Create a temporary directory for testing
     tempDir = await Directory.systemTemp.createTemp('crowdin_test_');
     

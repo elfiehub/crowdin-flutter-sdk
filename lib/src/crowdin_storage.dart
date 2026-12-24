@@ -10,9 +10,17 @@ import 'package:path/path.dart' as path;
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String _kCrowdinFolder = 'crowdin_translations';
-const String _kTranslationTimestamp = 'translation_timestamp';
+/// Prefixed: shared_preferences is the host app's own store.
+const String _kTranslationTimestamp = 'crowdin_sdk.translation_timestamp';
 const String _kIsPausedPermanentlyFile = 'is_paused_permanently.json';
 const String _kErrorMapFile = 'error_map.json';
+
+/// Top-level, so [compute] copies only the argument to the isolate. A tear-off
+/// of an instance method would copy the whole [CrowdinStorage] as well.
+Map<String, dynamic> _decodeJson(String content) =>
+    jsonDecode(content) as Map<String, dynamic>;
+
+String _encodeJson(Map<String, dynamic> json) => jsonEncode(json);
 
 class CrowdinStorage {
   CrowdinStorage();
@@ -49,11 +57,9 @@ class CrowdinStorage {
     }
   }
 
-  Future<void> setDistribution(String distribution) async {
+  Future<void> setDistribution(Map<String, dynamic> distribution) async {
     try {
-      // Parse the distribution to get locale
-      final distributionData = await compute(decode, distribution);
-      final locale = distributionData['@@locale'] as String?;
+      final locale = distribution['@@locale'] as String?;
       if (locale == null) {
         throw CrowdinException("Distribution doesn't contain locale information");
       }
@@ -61,7 +67,7 @@ class CrowdinStorage {
       // Save distribution as a separate JSON file per locale
       final fileName = '${locale.replaceAll('-', '_')}.json';
       final file = File(path.join(_storageDirectory.path, fileName));
-      await file.writeAsString(distribution);
+      await file.writeAsString(await compute(_encodeJson, distribution));
     } catch (e) {
       throw CrowdinException("Can't store the distribution: $e");
     }
@@ -77,7 +83,7 @@ class CrowdinStorage {
       }
 
       final content = await file.readAsString();
-      final distribution = await compute(decode, content);
+      final distribution = await compute(_decodeJson, content);
 
       return distribution;
     } catch (ex) {
@@ -130,13 +136,5 @@ class CrowdinStorage {
       CrowdinLogger.printLog("Can't get errorMap from storage");
       return null;
     }
-  }
-
-  Map<String, dynamic> decode(String content) {
-    return jsonDecode(content) as Map<String, dynamic>;
-  }
-
-  String encode(Map<String, dynamic> json) {
-    return jsonEncode(json);
   }
 }

@@ -50,10 +50,6 @@ void main() {
     });
 
     test('should return value if all arguments specified right', () async {
-      Crowdin.arb = AppResourceBundle({
-        '@@locale': 'en',
-        'example': 'Example',
-      });
       String? result = Crowdin.getText('en', 'example');
 
       expect(result, 'Example');

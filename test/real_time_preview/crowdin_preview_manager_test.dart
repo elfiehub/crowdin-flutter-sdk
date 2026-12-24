@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:crowdin_sdk/src/common/gen_l10n_types.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test_arb.dart';
 
@@ -131,6 +132,7 @@ void main() {
     late Directory tempDir;
     
     setUp(() async {
+      SharedPreferences.setMockInitialValues({});
       // Create a temporary directory for testing
       tempDir = await Directory.systemTemp.createTemp('crowdin_test_');
       
