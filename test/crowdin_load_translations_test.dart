@@ -110,7 +110,8 @@ void main() {
     expect(await savedTimestamp(), isNull);
   });
 
-  test('an outdated cached translation is shown when downloading is not allowed',
+  test(
+      'an outdated cached translation is shown when downloading is not allowed',
       () async {
     await cache(timestamp: 1);
     serve(timestamp: 2);

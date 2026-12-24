@@ -18,7 +18,8 @@ void main() {
       expect(result, isTrue);
     });
 
-    test('returns false when the manifest is newer than the cached translation', () {
+    test('returns false when the manifest is newer than the cached translation',
+        () {
       final result = canUseCachedTranslation(
         distributionTimeToUpdate: null,
         translationTimestamp: 456,
@@ -28,7 +29,8 @@ void main() {
       expect(result, isFalse);
     });
 
-    test('returns true when the manifest is older than the cached translation', () {
+    test('returns true when the manifest is older than the cached translation',
+        () {
       final result = canUseCachedTranslation(
         distributionTimeToUpdate: null,
         translationTimestamp: 123,

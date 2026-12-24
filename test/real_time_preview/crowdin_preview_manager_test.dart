@@ -130,15 +130,15 @@ void main() {
 
   group('getText test with realTimePreview enabled', () {
     late Directory tempDir;
-    
+
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
       // Create a temporary directory for testing
       tempDir = await Directory.systemTemp.createTemp('crowdin_test_');
-      
+
       // Set up mock path provider
       PathProviderPlatform.instance = MockPathProviderPlatform(tempDir);
-      
+
       await Crowdin.init(
           distributionHash: '',
           withRealTimeUpdates: true,
@@ -151,7 +151,7 @@ void main() {
       Crowdin.crowdinPreviewManager
           .setPreviewArb(AppResourceBundle(testPreviewArb));
     });
-    
+
     tearDown(() async {
       // Clean up the temporary directory
       if (await tempDir.exists()) {

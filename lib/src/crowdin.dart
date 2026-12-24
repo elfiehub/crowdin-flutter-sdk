@@ -122,7 +122,8 @@ class Crowdin {
     }
 
     /// fetch manifest file to get certain paths for each locale distribution
-    var manifest = await _api.getManifest(distributionHash: _distributionHash, timeout: manifestTimeout);
+    var manifest = await _api.getManifest(
+        distributionHash: _distributionHash, timeout: manifestTimeout);
 
     if (manifest != null) {
       _manifest = manifest;
@@ -131,7 +132,9 @@ class Crowdin {
       /// fetch manifest file to check if new updates available
       _timestamp = manifest['timestamp'];
 
-      _mappingFilePaths = (manifest['mapping'] as List<dynamic>).map((e) => e.toString()).toList();
+      _mappingFilePaths = (manifest['mapping'] as List<dynamic>)
+          .map((e) => e.toString())
+          .toList();
     }
 
     _withRealTimeUpdates = withRealTimeUpdates;
@@ -145,18 +148,20 @@ class Crowdin {
 
   static void checkManifestForLocale(Locale locale) {
     if (manifest == null) {
-      throw CrowdinException('Crowdin manifest is not set. Please call Crowdin.init() before loading translations.');
+      throw CrowdinException(
+          'Crowdin manifest is not set. Please call Crowdin.init() before loading translations.');
     }
 
     final mappedLocale = CrowdinMapper.mapLocale(locale);
 
-    var languages =
-        (manifest!['languages'] as List<dynamic>? ?? []).map((v) => CrowdinMapper.localeFromLanguageCode(v.toString()));
+    var languages = (manifest!['languages'] as List<dynamic>? ?? [])
+        .map((v) => CrowdinMapper.localeFromLanguageCode(v.toString()));
     var customLanguages = (manifest!['customLanguages'] as List<dynamic>? ?? [])
         .map((v) => CrowdinMapper.localeFromLanguageCode(v.toString()));
     var allLanguages = [...languages, ...customLanguages];
 
-    allLanguages.firstWhere((l) => l.toLanguageTag() == mappedLocale.toLanguageTag(),
+    allLanguages.firstWhere(
+        (l) => l.toLanguageTag() == mappedLocale.toLanguageTag(),
         orElse: () => throw CrowdinException(
             'Locale ${locale.toLanguageTag()} is not a target language for this Crowdin project.'));
   }
@@ -164,7 +169,8 @@ class Crowdin {
   /// Load translations from Crowdin for a specific locale
   static Future<void> loadTranslations(Locale locale) async {
     if (!_isEnabled) {
-      CrowdinLogger.printLog('Crowdin is disabled, skipping loading translations');
+      CrowdinLogger.printLog(
+          'Crowdin is disabled, skipping loading translations');
       return;
     }
 
@@ -191,7 +197,8 @@ class Crowdin {
         if (await _useCachedTranslation(locale)) return;
       }
 
-      if (!await _isConnectionTypeAllowed(_connectionType) || CrowdinRequestLimiter().pauseRequests) {
+      if (!await _isConnectionTypeAllowed(_connectionType) ||
+          CrowdinRequestLimiter().pauseRequests) {
         // downloading is forbidden now: an outdated cached translation is better than none
         if (!await _useCachedTranslation(locale)) _arb = null;
         return;
@@ -200,7 +207,9 @@ class Crowdin {
       // map locales to avoid problems with different language codes on Crowdin side and supported
       // by GlobalMaterialLocalizations class for some countries
       Locale mappedLocale =
-          _distributionsMap.keys.contains(locale.toLanguageTag()) ? locale : CrowdinMapper.mapLocale(locale);
+          _distributionsMap.keys.contains(locale.toLanguageTag())
+              ? locale
+              : CrowdinMapper.mapLocale(locale);
 
       final listPathArbFile = _distributionsMap[mappedLocale.toLanguageTag()];
       final List<Future<Map<String, dynamic>?>> listDistribution = [];
@@ -267,7 +276,8 @@ class Crowdin {
     if (cached == null) return false;
     _arb = AppResourceBundle(cached);
     if (_withRealTimeUpdates) {
-      crowdinPreviewManager.setPreviewArb(_arb!); // set default translations for real-time preview
+      crowdinPreviewManager.setPreviewArb(
+          _arb!); // set default translations for real-time preview
     }
     return true;
   }
@@ -275,7 +285,8 @@ class Crowdin {
   /// Saves [distribution], and only then the timestamp that marks it as up to date: the other way round, an app
   /// closed in between would keep showing the old file until the next Crowdin release. A failure is logged and does
   /// not take away the translation that was just downloaded; the next launch downloads it again.
-  static Future<void> _cacheTranslation(Map<String, dynamic> distribution) async {
+  static Future<void> _cacheTranslation(
+      Map<String, dynamic> distribution) async {
     try {
       await _storage.setDistribution(distribution);
       if (_timestamp != null && _timestamp != _timestampCached) {
@@ -283,7 +294,8 @@ class Crowdin {
         _timestampCached = _timestamp;
       }
     } catch (ex) {
-      CrowdinLogger.printLog("Crowdin couldn't cache the translation. Next exception occurred: $ex");
+      CrowdinLogger.printLog(
+          "Crowdin couldn't cache the translation. Next exception occurred: $ex");
     }
   }
 
@@ -340,7 +352,8 @@ bool canUseCachedTranslation({
   }
 }
 
-Future<bool> _isConnectionTypeAllowed(InternetConnectionType connectionType) async {
+Future<bool> _isConnectionTypeAllowed(
+    InternetConnectionType connectionType) async {
   var connectionResult = await Connectivity().checkConnectivity();
   //ignore: unnecessary_type_check
   final List<ConnectivityResult> connectionStatus = connectionResult is Iterable
@@ -366,7 +379,8 @@ Duration setUpdateInterval(Duration updatesInterval) {
   Duration updInterval;
   if (updatesInterval.inMinutes < 15) {
     updInterval = const Duration(minutes: 15);
-    CrowdinLogger.printLog('updates interval was settled to the default minimum value 15 minutes');
+    CrowdinLogger.printLog(
+        'updates interval was settled to the default minimum value 15 minutes');
   } else {
     updInterval = updatesInterval;
   }

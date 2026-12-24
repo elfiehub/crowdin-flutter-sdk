@@ -10,6 +10,7 @@ import 'package:path/path.dart' as path;
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String _kCrowdinFolder = 'crowdin_translations';
+
 /// Prefixed: shared_preferences is the host app's own store.
 const String _kTranslationTimestamp = 'crowdin_sdk.translation_timestamp';
 const String _kIsPausedPermanentlyFile = 'is_paused_permanently.json';
@@ -61,7 +62,8 @@ class CrowdinStorage {
     try {
       final locale = distribution['@@locale'] as String?;
       if (locale == null) {
-        throw CrowdinException("Distribution doesn't contain locale information");
+        throw CrowdinException(
+            "Distribution doesn't contain locale information");
       }
 
       // Save distribution as a separate JSON file per locale
@@ -93,7 +95,8 @@ class CrowdinStorage {
 
   Future<void> setIsPausedPermanently(bool shouldPause) async {
     try {
-      final file = File(path.join(_storageDirectory.path, _kIsPausedPermanentlyFile));
+      final file =
+          File(path.join(_storageDirectory.path, _kIsPausedPermanentlyFile));
       await file.writeAsString(jsonEncode({'isPaused': shouldPause}));
     } catch (ex) {
       throw CrowdinException("Can't store the isPausedPermanently value");
@@ -102,7 +105,8 @@ class CrowdinStorage {
 
   Future<bool?> getIsPausedPermanently() async {
     try {
-      final file = File(path.join(_storageDirectory.path, _kIsPausedPermanentlyFile));
+      final file =
+          File(path.join(_storageDirectory.path, _kIsPausedPermanentlyFile));
       if (!await file.exists()) {
         return null;
       }

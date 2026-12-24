@@ -46,8 +46,10 @@ class CrowdinApi {
     Duration timeout = defaultManifestTimeout,
   }) async {
     try {
-      var response = await client.crowdinGet(
-            Uri.parse('https://distributions.crowdin.net/$distributionHash/manifest.json'),
+      var response = await client
+          .crowdinGet(
+            Uri.parse(
+                'https://distributions.crowdin.net/$distributionHash/manifest.json'),
           )
           .timeout(timeout);
       if (response == null) {

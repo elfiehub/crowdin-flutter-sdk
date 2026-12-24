@@ -24,7 +24,7 @@ class MockPathProviderPlatform extends Fake
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  
+
   group('CrowdinStorage', () {
     late CrowdinStorage crowdinStorage;
     late Directory tempDir;
@@ -33,10 +33,10 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       // Create a temporary directory for testing
       tempDir = await Directory.systemTemp.createTemp('crowdin_test_');
-      
+
       // Set up mock path provider
       PathProviderPlatform.instance = MockPathProviderPlatform(tempDir);
-      
+
       crowdinStorage = CrowdinStorage();
       await crowdinStorage.init();
     });

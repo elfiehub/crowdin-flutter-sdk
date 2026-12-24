@@ -29,7 +29,7 @@ class MockPathProviderPlatform extends Fake
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  
+
   late CrowdinApi crowdinApi;
   late MockHttpClient mockHttpClient;
   late CrowdinRequestLimiter requestLimiter;
@@ -40,14 +40,14 @@ void main() {
     mockHttpClient = MockHttpClient();
     crowdinApi = CrowdinApi();
     requestLimiter = CrowdinRequestLimiter();
-    
+
     SharedPreferences.setMockInitialValues({});
     // Create a temporary directory for testing
     tempDir = await Directory.systemTemp.createTemp('crowdin_test_');
-    
+
     // Set up mock path provider
     PathProviderPlatform.instance = MockPathProviderPlatform(tempDir);
-    
+
     registerFallbackValue(Uri());
     crowdinApi.requestLimiter = requestLimiter;
     crowdinApi.client = mockHttpClient;

@@ -34,7 +34,7 @@ String getTodayDateString() {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  
+
   late CrowdinRequestLimiter requestLimiter;
   late CrowdinStorage storage;
   late Directory tempDir;
@@ -43,10 +43,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     // Create a temporary directory for testing
     tempDir = await Directory.systemTemp.createTemp('crowdin_test_');
-    
+
     // Set up mock path provider
     PathProviderPlatform.instance = MockPathProviderPlatform(tempDir);
-    
+
     storage = CrowdinStorage();
     requestLimiter = CrowdinRequestLimiter();
     await storage.init();

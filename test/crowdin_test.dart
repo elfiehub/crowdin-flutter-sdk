@@ -6,7 +6,9 @@ import 'test_arb.dart';
 
 void main() {
   group('setUpdateInterval', () {
-    test('when updatesInterval is greater than 15 minutes, returns updatesInterval', () {
+    test(
+        'when updatesInterval is greater than 15 minutes, returns updatesInterval',
+        () {
       const updatesInterval = Duration(minutes: 30);
 
       final result = setUpdateInterval(updatesInterval);
@@ -14,7 +16,9 @@ void main() {
       expect(result, equals(updatesInterval));
     });
 
-    test('when updatesInterval is less than 15 minutes, returns a Duration of 15 minutes', () {
+    test(
+        'when updatesInterval is less than 15 minutes, returns a Duration of 15 minutes',
+        () {
       const updatesInterval = Duration(minutes: 10);
 
       final result = setUpdateInterval(updatesInterval);
@@ -22,7 +26,8 @@ void main() {
       expect(result, equals(const Duration(minutes: 15)));
     });
 
-    test('when updatesInterval is exactly 15 minutes, returns updatesInterval', () {
+    test('when updatesInterval is exactly 15 minutes, returns updatesInterval',
+        () {
       const updatesInterval = Duration(minutes: 15);
 
       final result = setUpdateInterval(updatesInterval);
@@ -56,53 +61,69 @@ void main() {
     });
 
     test('should return value with a single parameter', () async {
-      String? result = Crowdin.getText('en', 'hello', {'userName': 'test name'});
+      String? result =
+          Crowdin.getText('en', 'hello', {'userName': 'test name'});
 
       expect(result, 'Hello test name');
     });
 
-    test('should return null with a no parameter when key has parameters', () async {
+    test('should return null with a no parameter when key has parameters',
+        () async {
       String? result = Crowdin.getText('en', 'hello');
 
       expect(result, isNull);
     });
 
-    test('should return value with 2 parameters when key has 1 parameter and 1 parameter is not specified', () async {
-      String? result = Crowdin.getText('en', 'hello', {'userName': 'test name', 'anotherParameter': 'test value'});
+    test(
+        'should return value with 2 parameters when key has 1 parameter and 1 parameter is not specified',
+        () async {
+      String? result = Crowdin.getText('en', 'hello',
+          {'userName': 'test name', 'anotherParameter': 'test value'});
 
       expect(result, 'Hello test name');
     });
 
-    test('should return null with 2 parameters when key has 1 parameter and no parameter is matched', () async {
-      String? result = Crowdin.getText('en', 'hello', {'user': 'test name', 'anotherParameter': 'test value'});
+    test(
+        'should return null with 2 parameters when key has 1 parameter and no parameter is matched',
+        () async {
+      String? result = Crowdin.getText('en', 'hello',
+          {'user': 'test name', 'anotherParameter': 'test value'});
 
       expect(result, isNull);
     });
 
     test('should return value with a plurals', () async {
-      String? zeroPluralResult = Crowdin.getText('en', 'nThings', {'count': 0, 'thing': 'test_thing'});
-      String? pluralResult = Crowdin.getText('en', 'nThings', {'count': 1, 'thing': 'test_thing'});
+      String? zeroPluralResult =
+          Crowdin.getText('en', 'nThings', {'count': 0, 'thing': 'test_thing'});
+      String? pluralResult =
+          Crowdin.getText('en', 'nThings', {'count': 1, 'thing': 'test_thing'});
 
       expect(zeroPluralResult, 'no test_things');
       expect(pluralResult, '1 test_things');
     });
 
-    test('should return value with a plurals was OTA updated to no parameter', () async {
+    test('should return value with a plurals was OTA updated to no parameter',
+        () async {
       Crowdin.arb = AppResourceBundle({
         '@@locale': 'en',
         'nThings': 'no thing',
       });
-      String? result = Crowdin.getText('en', 'nThings', {'count': 0, 'thing': 'test_thing'});
+      String? result =
+          Crowdin.getText('en', 'nThings', {'count': 0, 'thing': 'test_thing'});
 
       expect(result, 'no thing');
     });
 
     test('should return value with a count format param', () async {
       String? resultValue = Crowdin.getText('en', 'counter', {'value': 10});
-      String? resultThousand = Crowdin.getText('en', 'counter', {'value': 1000});
-      String? resultMillion = Crowdin.getText('en', 'counter', {'value': 1000000});
-      String? resultBillion = Crowdin.getText('en', 'counter', {'value': 1000000000});
-      String? resultTrillion = Crowdin.getText('en', 'counter', {'value': 1000000000000});
+      String? resultThousand =
+          Crowdin.getText('en', 'counter', {'value': 1000});
+      String? resultMillion =
+          Crowdin.getText('en', 'counter', {'value': 1000000});
+      String? resultBillion =
+          Crowdin.getText('en', 'counter', {'value': 1000000000});
+      String? resultTrillion =
+          Crowdin.getText('en', 'counter', {'value': 1000000000000});
 
       expect(resultValue, 'Counter: 10');
       expect(resultThousand, 'Counter: 1 thousand');
