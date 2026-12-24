@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- feat: `isEnabled` and `manifestTimeout` parameters of `Crowdin.init`
+- feat: JSON is decoded and encoded off the main isolate
+- feat: a string with a missing argument falls back to the bundled one
+- fix: use the cached translation when the network does not allow a download, also when it is outdated
+- fix: the timestamp is saved only after the translation file, so an app closed in between no longer keeps the old file
+- change: the translation timestamp moved from `translation_timestamp.json` to `shared_preferences` (key `crowdin_sdk.translation_timestamp`). Installed apps download the translations once more after the update; the old file is no longer used
+- change: needs Dart 3.5 and Flutter 3.24, as `shared_preferences` 2.5.3 does
+
 ## 0.8.0
 
 - feat: expose downloaded manifest statically + check if locale is supported according to manifest

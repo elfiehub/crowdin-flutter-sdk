@@ -67,6 +67,31 @@ void main() {
       expect(result, 'Hello test name');
     });
 
+    test('should return null with a no parameter when key has parameters',
+        () async {
+      String? result = Crowdin.getText('en', 'hello');
+
+      expect(result, isNull);
+    });
+
+    test(
+        'should return value with 2 parameters when key has 1 parameter and 1 parameter is not specified',
+        () async {
+      String? result = Crowdin.getText('en', 'hello',
+          {'userName': 'test name', 'anotherParameter': 'test value'});
+
+      expect(result, 'Hello test name');
+    });
+
+    test(
+        'should return null with 2 parameters when key has 1 parameter and no parameter is matched',
+        () async {
+      String? result = Crowdin.getText('en', 'hello',
+          {'user': 'test name', 'anotherParameter': 'test value'});
+
+      expect(result, isNull);
+    });
+
     test('should return value with a plurals', () async {
       String? zeroPluralResult =
           Crowdin.getText('en', 'nThings', {'count': 0, 'thing': 'test_thing'});
@@ -75,6 +100,18 @@ void main() {
 
       expect(zeroPluralResult, 'no test_things');
       expect(pluralResult, '1 test_things');
+    });
+
+    test('should return value with a plurals was OTA updated to no parameter',
+        () async {
+      Crowdin.arb = AppResourceBundle({
+        '@@locale': 'en',
+        'nThings': 'no thing',
+      });
+      String? result =
+          Crowdin.getText('en', 'nThings', {'count': 0, 'thing': 'test_thing'});
+
+      expect(result, 'no thing');
     });
 
     test('should return value with a count format param', () async {

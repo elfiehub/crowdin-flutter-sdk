@@ -37,6 +37,8 @@ class Extractor {
     for (var i = 0; i < placeholders.length; i++) {
       final placeholder = placeholders.values.toList()[i];
       final value = args[placeholder.name];
+      // a missing argument: the caller falls back to the bundled string
+      if (value == null) return null;
       final optionals = {
         for (final op in placeholder.optionalParameters) op.name: op.value
       };

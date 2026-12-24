@@ -46,10 +46,13 @@ void main() {
   group('findPlaceholders test', () {
     Extractor extractor = Extractor();
 
-    test('should return correct placeholders for plurals', () {
+    test('should return null for plurals when an argument is missing', () {
       Message message = Message(AppResourceBundle(testArb), 'nThings', false);
-      var result = extractor.findPlaceholders('en', message, message.value);
-      expect(result, "{count,plural, =0{no nulls} other{null nulls}}");
+      expect(extractor.findPlaceholders('en', message, message.value), isNull);
+      expect(
+          extractor
+              .findPlaceholders('en', message, message.value, {'count': 1}),
+          isNull);
     });
 
     test('get correct text for message with plural', () {
@@ -98,10 +101,13 @@ void main() {
   group('findNumberPlaceholder test', () {
     Extractor extractor = Extractor();
 
-    test('should return correct placeholders for plurals', () {
+    test('should return null for plurals when an argument is missing', () {
       Message message = Message(AppResourceBundle(testArb), 'nThings', false);
-      var result = extractor.findPlaceholders('en', message, message.value);
-      expect(result, "{count,plural, =0{no nulls} other{null nulls}}");
+      expect(extractor.findPlaceholders('en', message, message.value), isNull);
+      expect(
+          extractor
+              .findPlaceholders('en', message, message.value, {'count': 1}),
+          isNull);
     });
 
     test('should return message.value for message without placeholders', () {

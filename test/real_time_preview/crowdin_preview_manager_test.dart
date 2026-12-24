@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:crowdin_sdk/src/common/gen_l10n_types.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test_arb.dart';
 
@@ -129,14 +130,15 @@ void main() {
 
   group('getText test with realTimePreview enabled', () {
     late Directory tempDir;
-    
+
     setUp(() async {
+      SharedPreferences.setMockInitialValues({});
       // Create a temporary directory for testing
       tempDir = await Directory.systemTemp.createTemp('crowdin_test_');
-      
+
       // Set up mock path provider
       PathProviderPlatform.instance = MockPathProviderPlatform(tempDir);
-      
+
       await Crowdin.init(
           distributionHash: '',
           withRealTimeUpdates: true,
@@ -149,7 +151,7 @@ void main() {
       Crowdin.crowdinPreviewManager
           .setPreviewArb(AppResourceBundle(testPreviewArb));
     });
-    
+
     tearDown(() async {
       // Clean up the temporary directory
       if (await tempDir.exists()) {

@@ -1,10 +1,18 @@
 import 'dart:convert';
 
 import 'package:crowdin_sdk/src/crowdin_request_limiter.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:meta/meta.dart';
 
 import 'crowdin_logger.dart';
+
+/// Apps usually wait for `Crowdin.init` before their first frame, so the default
+/// is short.
+const Duration defaultManifestTimeout = Duration(seconds: 3);
+
+/// Top-level, so [compute] copies only the argument to the isolate.
+Map<String, dynamic>? _decodeJson(String content) =>
+    jsonDecode(content) as Map<String, dynamic>?;
 
 class CrowdinApi {
   @visibleForTesting
@@ -23,9 +31,7 @@ class CrowdinApi {
             {'timestamp': timeStamp}),
       );
       if (response == null) return null;
-      Map<String, dynamic>? responseDecoded =
-          jsonDecode(utf8.decode(response.bodyBytes));
-      return responseDecoded;
+      return await compute(_decodeJson, utf8.decode(response.bodyBytes));
     } catch (ex) {
       CrowdinLogger.printLog(
           "something went wrong. Crowdin couldn't download mapping file. Next exception occurred: $ex");
@@ -33,14 +39,19 @@ class CrowdinApi {
     }
   }
 
+  /// Returns null when there is no answer within [timeout]. The request itself
+  /// is not cancelled; its late answer is dropped.
   Future<Map<String, dynamic>?> getManifest({
     required String distributionHash,
+    Duration timeout = defaultManifestTimeout,
   }) async {
     try {
-      var response = await client.crowdinGet(
-        Uri.parse(
-            'https://distributions.crowdin.net/$distributionHash/manifest.json'),
-      );
+      var response = await client
+          .crowdinGet(
+            Uri.parse(
+                'https://distributions.crowdin.net/$distributionHash/manifest.json'),
+          )
+          .timeout(timeout);
       if (response == null) {
         return null;
       } else if (response.statusCode >= 400 && response.statusCode < 500) {

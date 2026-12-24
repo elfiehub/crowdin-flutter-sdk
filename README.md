@@ -132,6 +132,8 @@ After receiving the translations, change the app locale as usual and the transla
 | `distributionHash` | Crowdin Distribution Hash                                                                                                                                                                             |
 | `connectionType`   | Network type to be used for translations download. Supported values are `any`, `wifi`, `mobileData`, `ethernet`                                                                                       |
 | `updatesInterval`  | Translations update interval. Translations will not be updated more frequently than the designated time interval (default minimum is 15 minutes). Instead, it will use previously cached translations |
+| `isEnabled`        | `false` turns the SDK off: nothing is read or downloaded and the app shows its bundled strings (default `true`)                                                                                       |
+| `manifestTimeout`  | How long `init` waits for the manifest before it falls back to the cached translations (default 3 seconds)                                                                                            |
 
 ## Real-Time Preview
 

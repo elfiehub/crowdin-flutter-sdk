@@ -7,6 +7,7 @@ import 'package:crowdin_sdk/src/crowdin_request_limiter.dart';
 import 'package:crowdin_sdk/src/crowdin_storage.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class MockCrowdinStorage extends Mock implements CrowdinStorage {}
 
@@ -33,18 +34,19 @@ String getTodayDateString() {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  
+
   late CrowdinRequestLimiter requestLimiter;
   late CrowdinStorage storage;
   late Directory tempDir;
 
   setUp(() async {
+    SharedPreferences.setMockInitialValues({});
     // Create a temporary directory for testing
     tempDir = await Directory.systemTemp.createTemp('crowdin_test_');
-    
+
     // Set up mock path provider
     PathProviderPlatform.instance = MockPathProviderPlatform(tempDir);
-    
+
     storage = CrowdinStorage();
     requestLimiter = CrowdinRequestLimiter();
     await storage.init();
